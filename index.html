@@ -160,14 +160,18 @@ nav .me{margin-right:auto;font-weight:820;font-stretch:78%;font-size:20px}
 
 /* photoreal + Power BI */
 .media-band{background:var(--panel);border-block:1px solid var(--rule)}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.5vw,44px);align-items:start;padding-block:clamp(52px,6.5vw,88px)}
+.feature{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(26px,4vw,56px);align-items:center;padding-block:clamp(48px,6vw,80px)}
+.feature .note{font-size:15px}
+.res-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,3.5vw,44px);align-items:start;margin-top:28px}
+.res-grid .schedule{margin-top:0;max-width:none}
+.bi h3{font-size:clamp(20px,1.8vw,24px);font-stretch:80%}
 .ex video,.ex img{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
 .ex video{background:var(--navy)}
 .ex a{display:block}
 .ex figcaption{display:grid;gap:6px;margin-top:16px}
 .ex h2{font-size:clamp(23px,2.3vw,29px);font-stretch:80%}
 .ex p{color:var(--ink2);font-size:16px}
-@media (max-width:760px){.duo{grid-template-columns:1fr}}
+@media (max-width:880px){.feature,.res-grid{grid-template-columns:1fr}}
 
 /* tools */
 .legend{margin-top:28px;padding:14px 16px;display:grid;gap:12px;background:var(--panel);border:1.5px solid var(--ink)}
@@ -225,9 +229,9 @@ footer a{text-underline-offset:3px}
 <header class="sheet" id="top">
   <nav aria-label="Sections"><div class="wrap">
     <a class="me" href="#top">Kay Izadian</a>
+    <a class="wide" href="#photoreal">Photoreal</a>
     <a class="wide" href="#results">Results</a>
     <a href="#agents">Agents</a>
-    <a class="wide" href="#photoreal">Photoreal</a>
     <a href="#tools">Tools</a>
     <a href="#contact">Contact</a>
     <a class="gh" href="#" hidden>GitHub</a>
@@ -334,12 +338,27 @@ footer a{text-underline-offset:3px}
 </header>
 
 <main>
+<section class="media-band" id="photoreal" aria-labelledby="photo-h">
+  <div class="wrap feature">
+    <figure class="ex">
+      <video id="walk" src="walkthrough.mp4" poster="walkthrough-poster.jpg" width="800" height="616" muted loop playsinline controls preload="metadata" aria-label="Photoreal walkthrough: a finished corridor, then the same corridor with the ceiling cut away, rising into the ceiling space past labelled ducts and pipes"></video>
+    </figure>
+    <div class="intro">
+      <h2 id="photo-h">Walk the ceiling space before it's built</h2>
+      <p>A photoreal Unreal Engine walkthrough of the coordination model. It goes through Datasmith with insulation, labels and finishes, so site teams see what they will actually install.</p>
+      <p>It keeps Navisworks-style tools: selection tree, sections, measuring and saved viewpoints. Click a duct for its size, gauge, material and product code.</p>
+      <p class="note">Recorded in a Level 1 corridor.</p>
+    </div>
+  </div>
+</section>
+
 <section class="sec" id="results" aria-labelledby="results-h">
   <div class="wrap">
     <div class="intro">
       <h2 id="results-h">What the agents have delivered</h2>
       <p>Agent work on the hospital project.</p>
     </div>
+    <div class="res-grid">
     <table class="schedule">
       <caption class="sr">Results schedule</caption>
       <thead><tr><th scope="col">Time</th><th scope="col">Work</th></tr></thead>
@@ -350,6 +369,14 @@ footer a{text-underline-offset:3px}
         <tr><td class="tm">849 hours</td><td class="wk">Modelling time saved on these three jobs<span>Against my own estimate of doing them by hand</span></td></tr>
       </tbody>
     </table>
+    <figure class="ex bi" id="powerbi">
+      <a href="power-bi-summary.jpg"><img src="power-bi-summary.jpg" width="1920" height="1080" loading="lazy" alt="Power BI summary page: totals for sleeves, hangers, equipment and each trade, sheet metal area, pipe by material and size, and the bill of materials by trade and by floor"></a>
+      <figcaption>
+        <h3>Quantities straight from the models</h3>
+        <p>A 10-page Power BI bill of materials read from the Revit models, by trade, material, size and floor. Figures shown are sample data.</p>
+      </figcaption>
+    </figure>
+    </div>
   </div>
 </section>
 
@@ -542,25 +569,6 @@ footer a{text-underline-offset:3px}
       <section class="box" aria-labelledby="k-viz"><h3 id="k-viz">Data and visuals</h3><ul class="chips"><li>Power BI</li><li>COBie</li><li>Unreal Engine</li><li>Datasmith</li><li>Pixel Streaming</li></ul></section>
       <section class="box" aria-labelledby="k-ops"><h3 id="k-ops">Ops and voice</h3><ul class="chips"><li>Docker</li><li>Grafana</li><li>TOTP approval gate</li><li>Pipecat</li><li>Whisper</li><li>Kokoro</li></ul></section>
     </div>
-  </div>
-</section>
-
-<section class="media-band" id="photoreal" aria-label="Photoreal walkthrough and Power BI report">
-  <div class="wrap duo">
-    <figure class="ex">
-      <video id="walk" src="walkthrough.mp4" poster="walkthrough-poster.jpg" width="800" height="616" muted loop playsinline controls preload="metadata" aria-label="Photoreal walkthrough: a finished corridor, then the same corridor with the ceiling cut away, rising into the ceiling space past labelled ducts and pipes"></video>
-      <figcaption>
-        <h2>Walk the ceiling space before it's built</h2>
-        <p>The coordination model goes through Datasmith into Unreal Engine, with insulation, labels and finishes, and keeps Navisworks-style tools. Recorded in a Level 1 corridor.</p>
-      </figcaption>
-    </figure>
-    <figure class="ex" id="powerbi">
-      <a href="power-bi-summary.jpg"><img src="power-bi-summary.jpg" width="1920" height="1080" loading="lazy" alt="Power BI summary page: totals for sleeves, hangers, equipment and each trade, sheet metal area, pipe by material and size, and the bill of materials by trade and by floor"></a>
-      <figcaption>
-        <h2>Quantities straight from the models</h2>
-        <p>A 10-page Power BI bill of materials read from the Revit models, by trade, material, size and floor. Figures shown are sample data.</p>
-      </figcaption>
-    </figure>
   </div>
 </section>
 
