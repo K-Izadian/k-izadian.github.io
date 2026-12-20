@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Kay Izadian, P.Eng. | AI tools for MEP construction</title>
-<meta name="description" content="Tools Kay Izadian built with Claude Code: MCP connectors for Revit, Navisworks and Bluebeam, an 11-agent MEP modelling team, Revit and Navisworks add-ins, a photoreal walkthrough and the safeguards around them.">
+<meta name="description" content="Kay Izadian builds AI agents for MEP construction: in-house MCP connectors for Revit, Navisworks and Bluebeam, an 11-agent modelling team with an independent validator, a photoreal walkthrough and a Power BI bill of materials.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Kay Izadian, P.Eng. | AI tools for MEP construction">
-<meta property="og:description" content="Connectors, agents and add-ins that let AI model, check and spool MEP systems in Revit, Navisworks and Bluebeam.">
+<meta property="og:description" content="AI agents that model, check and spool MEP systems in Revit, Navisworks and Bluebeam.">
 <meta name="theme-color" content="#17345e">
 <meta name="color-scheme" content="light">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='3' fill='%2317345e'/%3E%3Cpath d='M16 4v10M8 14h16M8 14v6M16 14v6M24 14v6' stroke='%23fff' stroke-width='2.4' fill='none'/%3E%3Cpath d='M5 21h6v6H5zM13 21h6v6h-6zM21 21h6v6h-6z' fill='%23fff'/%3E%3C/svg%3E">
@@ -17,7 +17,6 @@
 :root{
   --navy:#17345e;--navy-ink:#d5deec;--navy-line:rgba(255,255,255,.065);--brand:#1d3f78;
   --ink:#13233f;--ink2:#4a5a74;--page:#f4f6f9;--panel:#fff;--rule:#cbd4e1;--hair:#e8edf3;
-  --band:#fbebdd;--band-rule:#e8c6a4;
   /* tool groups, like services on a drawing: light page / navy sheet */
   --con:#1d5caa;--agt:#be651a;--app:#9763cc;--dat:#0d9298;--ops:#8d3d69;
   --con-d:#4f91f2;--agt-d:#fc9d5a;--app-d:#d39dfa;--dat-d:#50bfbc;--ops-d:#d46a93;
@@ -27,33 +26,34 @@
 html{-webkit-text-size-adjust:100%;scroll-padding-top:12px}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 body{margin:0;background:var(--page);color:var(--ink);font-family:"Archivo",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;font-size:17px;line-height:1.55;font-stretch:100%;overflow-x:clip}
-h1,h2,h3,h4,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
 ul,ol{list-style:none}
-h1,h2,h3,h4{letter-spacing:-.004em;text-wrap:balance}
+h1,h2,h3{letter-spacing:-.004em;text-wrap:balance}
 h1{font-size:clamp(38px,5.3vw,68px);line-height:.99;font-stretch:72%;font-weight:820}
 h2{font-size:clamp(30px,3.4vw,44px);line-height:1.03;font-stretch:76%;font-weight:790}
-h3{font-size:21px;line-height:1.15;font-stretch:84%;font-weight:740}
+h3{font-size:20px;line-height:1.15;font-stretch:84%;font-weight:740}
 p{max-width:66ch;text-wrap:pretty}
 a{color:inherit}
 :focus-visible{outline:3px solid var(--con);outline-offset:2px}
 .wrap{width:min(1200px,100%);margin-inline:auto;padding-inline:clamp(18px,4vw,40px)}
-.sec{padding-block:clamp(56px,7vw,96px)}
+.sec{padding-block:clamp(52px,6.5vw,88px)}
 .intro{display:grid;gap:12px}
 .intro p{color:var(--ink2);font-size:18px}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* navy drawing sheet: hero and contact */
+/* navy drawing sheet: hero, agent loop and contact */
 .sheet{background-color:var(--navy);background-image:linear-gradient(var(--navy-line) 1px,transparent 1px),linear-gradient(90deg,var(--navy-line) 1px,transparent 1px);background-size:24px 24px;color:#fff}
 .sheet :focus-visible{outline-color:#fff}
+.sheet .intro p{color:var(--navy-ink)}
 nav .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-height:64px}
 nav a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-weight:620;font-stretch:88%;font-size:16px}
 nav a:hover{text-decoration:underline;text-underline-offset:4px}
 nav .me{margin-right:auto;font-weight:820;font-stretch:78%;font-size:20px}
-@media (max-width:440px){nav .wrap{column-gap:14px}nav a{font-size:15px}nav .me{font-size:18px}nav a[href="#results"],nav a[href="#photoreal"]{display:none}}
-.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(20px,4vw,48px) clamp(56px,7vw,96px)}
-.lede{margin-top:24px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:var(--navy-ink);max-width:56ch}
-.how{margin-top:16px;font-weight:650;font-size:18px}
-.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+@media (max-width:440px){nav .wrap{column-gap:14px}nav a{font-size:15px}nav .me{font-size:18px}nav .wide{display:none}}
+.hero-grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(32px,5vw,72px);align-items:center;padding-block:clamp(20px,4vw,44px) clamp(52px,6.5vw,88px)}
+.lede{margin-top:24px;font-size:clamp(18px,1.5vw,20px);line-height:1.5;color:var(--navy-ink);max-width:54ch}
+.how{margin-top:14px;font-weight:650;font-size:18px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid #fff;border-radius:2px;background:#fff;color:var(--navy);font-weight:720;font-stretch:88%;font-size:17px;text-decoration:none}
 .btn:hover{background:#e6edf7;border-color:#e6edf7}
 .btn.ghost{background:transparent;color:#fff}
@@ -62,7 +62,7 @@ nav .me{margin-right:auto;font-weight:820;font-stretch:78%;font-size:20px}
 .riser figcaption{margin-top:12px;font-size:15px;color:var(--navy-ink)}
 @media (max-width:880px){.hero-grid{grid-template-columns:1fr}.riser{justify-self:start}}
 
-/* the riser diagram */
+/* hero riser diagram */
 .rz{display:block;width:100%;height:auto;overflow:visible}
 .rz text{fill:#fff;font-family:inherit}
 .rz .t{font-size:13.5px;font-weight:720;font-stretch:80%}
@@ -85,9 +85,9 @@ nav .me{margin-right:auto;font-weight:820;font-stretch:78%;font-size:20px}
 .rz a:focus-visible .ring{opacity:1}
 
 /* results schedule */
-.schedule{width:100%;max-width:900px;margin-top:30px;border-collapse:collapse;background:var(--panel);border:1.5px solid var(--ink)}
+.schedule{width:100%;max-width:900px;margin-top:28px;border-collapse:collapse;background:var(--panel);border:1.5px solid var(--ink)}
 .schedule th{padding:10px 18px;border-bottom:1.5px solid var(--ink);background:var(--hair);text-align:left;font-size:14px;font-weight:700;font-stretch:88%}
-.schedule td{padding:16px 18px;border-top:1px solid var(--rule);vertical-align:middle}
+.schedule td{padding:15px 18px;border-top:1px solid var(--rule);vertical-align:middle}
 .schedule tbody tr:first-child td{border-top:0}
 .schedule .tm{width:1%;white-space:nowrap;color:var(--brand);font-size:clamp(32px,3.6vw,46px);line-height:1;font-weight:820;font-stretch:70%}
 .schedule .wk{font-size:18px;line-height:1.4}
@@ -100,33 +100,77 @@ nav .me{margin-right:auto;font-weight:820;font-stretch:78%;font-size:20px}
   .schedule td{padding:0;border:0}
   .schedule .tm{width:auto;margin-bottom:6px}
 }
-.val{margin-top:44px;display:grid;gap:12px;max-width:820px}
-.val h3{font-size:20px}
-.val p{color:var(--ink2);font-size:16px}
-.vbar{display:flex;gap:2px;height:46px;margin-top:6px;padding:2px;background:var(--panel);border:1.5px solid var(--ink)}
-.vbar span{display:flex;align-items:center;padding-left:10px;font-size:19px;font-weight:800;font-stretch:78%;overflow:hidden}
-.s1{background:var(--brand);color:#fff}
-.s2{background:#7fa3d6;color:var(--ink)}
-.s3{background:repeating-linear-gradient(135deg,#8c9bb1 0 1.5px,#fff 1.5px 5px)}
-.vkey{display:flex;flex-wrap:wrap;gap:6px 26px;font-size:15.5px}
+
+/* agent loop */
+.engine .wrap{display:grid;gap:clamp(30px,4vw,44px);padding-block:clamp(56px,7vw,96px)}
+.fc svg{display:block;width:100%;height:auto}
+.fc .fc-v{display:none;max-width:430px}
+@media (max-width:760px){.fc .fc-h{display:none}.fc .fc-v{display:block}}
+.fc text{font-family:inherit}
+.fc .e path{fill:none;stroke:#fff;stroke-width:2}
+.fc .e.dash path{stroke-dasharray:6 4}
+.fc .e.learn path{stroke:var(--dat-d);stroke-dasharray:6 4}
+.fc .n{fill:var(--navy);stroke:#fff;stroke-width:2}
+.fc .n.agt{stroke:var(--agt-d)}
+.fc .n.chk{stroke:var(--ops-d)}
+.fc .n.me{stroke-width:3.5}
+.fc .n.learn{stroke:var(--dat-d);stroke-dasharray:6 4}
+.fc .tier{fill:rgba(255,255,255,.06);stroke:rgba(255,255,255,.5);stroke-width:1}
+.fc .nh{fill:#fff;font-size:15px;font-weight:740;font-stretch:82%}
+.fc .ns{fill:var(--navy-ink);font-size:12.5px;font-weight:500}
+.fc .ts{fill:#fff;font-size:12.5px;font-weight:620}
+.fc .el{fill:var(--navy-ink);font-size:12.5px;font-weight:500}
+.fc .tag{fill:var(--dat-d);font-size:11.5px;font-weight:720}
+.fc figcaption{margin-top:14px;font-size:15px;color:var(--navy-ink)}
+.proof{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,4vw,56px);align-items:start}
+.val{display:grid;gap:10px}
+.val h3{font-size:19px}
+.val p{color:var(--navy-ink);font-size:16px}
+.vbar{display:flex;gap:2px;height:46px;margin-top:4px;padding:2px;background:var(--navy);border:1.5px solid #fff}
+.vbar span{display:flex;align-items:center;padding-left:10px;font-size:19px;font-weight:800;font-stretch:78%;overflow:hidden;color:var(--ink)}
+.s1{background:#e6edf7}
+.s2{background:#7fa3d6}
+.s3{background:repeating-linear-gradient(135deg,rgba(255,255,255,.65) 0 1.5px,transparent 1.5px 5px)}
+.vkey{display:flex;flex-wrap:wrap;gap:6px 24px;font-size:15px;color:var(--navy-ink)}
 .vkey li{display:inline-flex;align-items:center;gap:9px}
-.vkey i{flex:none;width:16px;height:16px;border:1px solid var(--ink)}
+.vkey i{flex:none;width:16px;height:16px;border:1px solid #fff}
+.rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 26px}
+.rules p{font-size:15px;line-height:1.45;color:var(--navy-ink)}
+.rules b{display:block;margin-bottom:2px;color:#fff;font-size:16.5px;font-weight:740;font-stretch:86%}
+@media (max-width:860px){.proof{grid-template-columns:1fr}}
+@media (max-width:480px){.rules{grid-template-columns:1fr}}
 .tip{position:fixed;z-index:9;pointer-events:none;transform:translate(-50%,calc(-100% - 12px));padding:6px 10px;border-radius:2px;background:var(--ink);color:#fff;font-size:14px;font-weight:600;white-space:nowrap}
 
+/* what the workflow runs on */
+.kit{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+.box{display:flex;flex-direction:column;background:var(--panel);border:1.5px solid var(--ink);border-radius:2px}
+.box h3{padding:9px 14px;border-bottom:1.5px solid var(--ink);background:var(--hair);font-size:16px;font-stretch:86%}
+.box>ul{padding:12px 14px 14px}
+.chips{display:flex;flex-wrap:wrap;align-content:flex-start;gap:7px}
+.chips li{padding:3px 9px;border:1px solid var(--rule);border-radius:2px;background:var(--page);font-size:14.5px;font-weight:620;font-stretch:90%}
+.chips li span{margin-left:5px;color:var(--ink2);font-weight:500}
+.team{grid-row:span 2}
+.crew{display:grid;gap:12px}
+.crew li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:10px;align-items:center;font-size:15px;line-height:1.3}
+.crew svg{width:30px;height:8px}
+.crew b{font-weight:760;font-stretch:86%}
+.crew span{margin-left:6px;color:var(--ink2);font-size:14px}
+@media (max-width:1000px){.kit{grid-template-columns:repeat(2,minmax(0,1fr))}.team{grid-row:auto;grid-column:1/-1}.team .crew{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}}
+@media (max-width:520px){.team .crew{grid-template-columns:1fr}.chips li{font-size:14px}}
 
 /* photoreal + Power BI */
 .media-band{background:var(--panel);border-block:1px solid var(--rule)}
-.media-band>.wrap{display:grid;gap:clamp(40px,5vw,64px);padding-block:clamp(56px,7vw,96px)}
-.showcase{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:center}
-.vid video{display:block;width:100%;height:auto;background:var(--navy);border:1.5px solid var(--ink)}
-.media-band figcaption{margin-top:10px;font-size:15px;color:var(--ink2)}
-.shot a{display:block;border:1px solid var(--rule)}
-.shot img{display:block;width:100%;height:auto}
-.bi{display:grid;gap:24px;padding-top:clamp(40px,5vw,64px);border-top:1.5px solid var(--ink)}
-@media (max-width:860px){.showcase{grid-template-columns:1fr}.showcase .intro{order:-1}}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,3.5vw,44px);align-items:start;padding-block:clamp(52px,6.5vw,88px)}
+.ex video,.ex img{display:block;width:100%;height:auto;border:1.5px solid var(--ink)}
+.ex video{background:var(--navy)}
+.ex a{display:block}
+.ex figcaption{display:grid;gap:6px;margin-top:16px}
+.ex h2{font-size:clamp(23px,2.3vw,29px);font-stretch:80%}
+.ex p{color:var(--ink2);font-size:16px}
+@media (max-width:760px){.duo{grid-template-columns:1fr}}
 
 /* tools */
-.legend{margin-top:30px;padding:14px 16px 14px;display:grid;gap:12px;background:var(--panel);border:1.5px solid var(--ink)}
+.legend{margin-top:28px;padding:14px 16px;display:grid;gap:12px;background:var(--panel);border:1.5px solid var(--ink)}
 .legend .lt{font-size:15px;font-weight:700;font-stretch:88%}
 .lg-row{display:flex;flex-wrap:wrap;gap:8px}
 .lg{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 14px 0 10px;border:1px solid var(--rule);border-radius:2px;background:var(--page);color:var(--ink);font:inherit;font-size:16px;font-weight:620;font-stretch:90%;cursor:pointer}
@@ -137,63 +181,37 @@ nav .me{margin-right:auto;font-weight:820;font-stretch:78%;font-size:20px}
 .skey{max-width:none;display:flex;flex-wrap:wrap;gap:4px 20px;padding-top:10px;border-top:1px solid var(--hair);font-size:14.5px;color:var(--ink2)}
 .skey span{display:inline-flex;align-items:center;gap:6px}
 .skey b{color:var(--ink);font-weight:650}
-.skey svg,.status svg{flex:none;width:12px;height:12px;color:var(--ink)}
+.skey svg,.row .st svg{flex:none;width:12px;height:12px;color:var(--ink)}
 .showing{margin-top:18px;font-size:15px;color:var(--ink2)}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));gap:16px;margin-top:12px}
-.card{display:flex;flex-direction:column;gap:12px;padding:16px 18px 18px;background:var(--panel);border:1px solid var(--rule);border-radius:2px}
-.card[hidden]{display:none}
-.card .top{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;font-weight:620;font-stretch:90%;color:var(--ink2)}
-.card .cat{display:inline-flex;align-items:center;gap:8px}
-.card .cat svg{flex:none;width:26px;height:8px}
-.status{display:inline-flex;align-items:center;gap:6px;color:var(--ink)}
-.card h3{align-self:flex-start;position:relative;margin-top:2px;padding:0 22px 5px 0;border-bottom:3px solid var(--ink)}
-.card h3::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:1px;background:var(--ink)}
-.stack{margin-top:4px;font-size:14px;color:var(--ink2)}
-.desc{font-size:16.5px;line-height:1.5}
+.rows{margin-top:10px;background:var(--panel);border:1.5px solid var(--ink)}
+.row{border-top:1px solid var(--rule)}
+.row:first-child{border-top:0}
+.row>summary{display:grid;grid-template-columns:26px minmax(0,240px) minmax(0,1fr) 96px 12px;gap:14px;align-items:center;padding:13px 16px;list-style:none;cursor:pointer}
+.row>summary::-webkit-details-marker{display:none}
+.row>summary:hover{background:var(--hair)}
+.row .ln svg{display:block;width:26px;height:8px}
+.row .nm{font-size:17px;font-weight:760;font-stretch:84%}
+.row .ds{color:var(--ink2);font-size:15.5px;line-height:1.4}
+.row .st{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:620;font-stretch:90%}
+.row .ch{justify-self:end;width:9px;height:9px;margin-top:-4px;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(45deg)}
+.row[open] .ch{margin-top:4px;transform:rotate(225deg)}
+.row .body{display:grid;gap:10px;max-width:860px;padding:0 16px 18px 56px}
+.stack{font-size:14px;color:var(--ink2)}
 .points{display:grid;gap:7px;font-size:15.5px;line-height:1.45}
 .points li{position:relative;padding-left:18px}
 .points li::before{content:"";position:absolute;left:1px;top:.66em;width:9px;height:2px;background:var(--ink)}
 .parts{display:grid;gap:9px;font-size:15.5px;line-height:1.45}
 .parts dt{font-weight:720;font-stretch:88%}
-.dt{display:grid;gap:10px}
-.dt>summary{display:inline-flex;align-items:center;gap:9px;min-height:40px;width:max-content;list-style:none;cursor:pointer;font-size:15.5px;font-weight:700;font-stretch:88%}
-.dt>summary::-webkit-details-marker{display:none}
-.dt>summary::before{content:"";width:8px;height:8px;margin-top:-4px;border-right:2px solid;border-bottom:2px solid;transform:rotate(45deg)}
-.dt[open]>summary::before{margin-top:4px;transform:rotate(225deg)}
-.dt>summary .c,.dt[open]>summary .o{display:none}.dt[open]>summary .c{display:inline}
-@media (min-width:700px){.dt>summary{display:none}}
-.fact{margin-top:auto;padding-top:11px;border-top:1px solid var(--rule);font-size:15.5px;font-weight:700}
-.more{align-self:flex-start;font-size:15.5px;font-weight:700;text-underline-offset:3px}
-
-/* agents */
-.crew{display:grid;gap:34px 44px;margin-top:34px}
-@media (min-width:640px){.grp ul{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:34px}}
-@media (min-width:1000px){.crew{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}.grp ul{grid-template-columns:1fr}.grp.wide ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.grp h3{padding-bottom:8px;border-bottom:1.5px solid var(--ink);font-size:18px}
-.grp ul{display:grid;gap:15px;margin-top:15px}
-.ag{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;align-items:start}
-.ag svg{width:86px;height:20px;margin-top:3px}
-.ag svg text{fill:var(--ink);font-size:10.5px;font-weight:720;font-stretch:84%}
-.ag b{font-size:18px;font-weight:760;font-stretch:84%}
-.ag .role{margin-left:7px;color:var(--ink2);font-size:14.5px;font-weight:600;font-stretch:90%}
-.ag p{margin-top:2px;font-size:15px;line-height:1.45}
-.band{margin-top:clamp(48px,6vw,80px);background:var(--band);border-block:1.5px solid var(--band-rule)}
-.band .wrap{display:grid;gap:30px;padding-block:clamp(44px,6vw,72px)}
-.band .intro p{color:#5a4a3a}
-.flow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px;counter-reset:s}
-.flow li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:4px 12px;align-content:start;counter-increment:s}
-.flow li::before{content:counter(s);grid-row:span 2;display:grid;place-items:center;width:36px;height:36px;border:2px solid var(--ink);border-radius:50%;background:var(--panel);font-size:16px;font-weight:800;font-stretch:80%}
-.flow li.me::before{background:var(--ink);color:#fff}
-.flow h4{margin-top:6px;font-size:17px;font-weight:760;font-stretch:84%}
-.flow p{font-size:15px;line-height:1.45}
-.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 24px;padding-top:22px;border-top:1.5px solid var(--ink)}
-.rules p{font-size:15px;line-height:1.45}
-.rules b{display:block;margin-bottom:2px;font-size:16.5px;font-weight:740;font-stretch:86%}
-@media (max-width:960px){.flow,.rules{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.flow,.rules{grid-template-columns:1fr}}
+.fact{font-size:15.5px;font-weight:700}
+.more{justify-self:start;font-size:15.5px;font-weight:700;text-underline-offset:3px}
+@media (max-width:700px){
+  .row>summary{grid-template-columns:22px minmax(0,1fr) auto 12px;grid-template-areas:"ln nm st ch" ". ds ds .";gap:4px 10px;padding:12px 14px}
+  .row .ln{grid-area:ln}.row .nm{grid-area:nm}.row .ds{grid-area:ds}.row .st{grid-area:st}.row .ch{grid-area:ch}
+  .row .body{padding:0 14px 16px 46px}
+}
 
 /* contact */
-.contact .wrap{display:grid;gap:16px;padding-block:clamp(60px,7vw,100px)}
+.contact .wrap{display:grid;gap:16px;padding-block:clamp(56px,7vw,96px)}
 .contact p{color:var(--navy-ink);font-size:18px}
 .links{display:flex;flex-wrap:wrap;gap:8px 30px;margin-top:4px}
 .links a{color:#fff;font-size:clamp(21px,2.5vw,30px);font-weight:760;font-stretch:82%;text-underline-offset:5px;overflow-wrap:anywhere}
@@ -207,10 +225,10 @@ footer a{text-underline-offset:3px}
 <header class="sheet" id="top">
   <nav aria-label="Sections"><div class="wrap">
     <a class="me" href="#top">Kay Izadian</a>
-    <a href="#results">Results</a>
-    <a href="#photoreal">Photoreal</a>
-    <a href="#tools">Tools</a>
+    <a class="wide" href="#results">Results</a>
     <a href="#agents">Agents</a>
+    <a class="wide" href="#photoreal">Photoreal</a>
+    <a href="#tools">Tools</a>
     <a href="#contact">Contact</a>
     <a class="gh" href="#" hidden>GitHub</a>
   </div></nav>
@@ -218,9 +236,9 @@ footer a{text-underline-offset:3px}
   <div class="wrap hero-grid">
     <div>
       <h1>I build the tools that let AI agents model, check and spool MEP systems.</h1>
-      <p class="lede">I'm a VDC / BIM Manager and professional engineer in Toronto. With Claude Code I've built <span data-n="tools">19</span> tools: three connectors that give agents 103 commands in Revit, Navisworks and Bluebeam; an 11&#8209;agent team that models and checks MEP work on a 2.2 million sq ft hospital; and the add-ins, pipelines and safeguards around them.</p>
+      <p class="lede">I'm a VDC / BIM Manager and professional engineer in Toronto. My three in-house connectors give agents 103 commands in Revit, Navisworks and Bluebeam, and my 11&#8209;agent team models, checks and spools MEP work on a 2.2 million sq ft hospital.</p>
       <p class="how">I set the requirements, rules and tests. Claude Code writes the code.</p>
-      <div class="cta"><a class="btn" href="#tools">See the tools</a><a class="btn ghost" href="#contact">Get in touch</a></div>
+      <div class="cta"><a class="btn" href="#agents">See how it works</a><a class="btn ghost" href="#contact">Get in touch</a></div>
     </div>
 
     <figure class="riser">
@@ -237,7 +255,7 @@ footer a{text-underline-offset:3px}
           <path d="M92 475h10l-5 9z"/><path d="M258 475h10l-5 9z"/>
         </g>
 
-        <a href="#workflow" aria-label="Kay reviews, signs off and syncs. Go to the workflow.">
+        <a href="#agents" aria-label="Kay reviews, signs off and syncs. Go to the agent workflow.">
           <rect class="ring" x="95" y="9" width="170" height="60"/>
           <rect class="box" x="100" y="14" width="160" height="50"/>
           <text class="t" x="180" y="35" text-anchor="middle">Kay</text>
@@ -327,65 +345,230 @@ footer a{text-underline-offset:3px}
       <thead><tr><th scope="col">Time</th><th scope="col">Work</th></tr></thead>
       <tbody>
         <tr><td class="tm">3 hours</td><td class="wk">170 spool sheets<span>Spooly, the spooling agent</span></td></tr>
-        <tr><td class="tm">4 days</td><td class="wk">All Level 3 gravity piping<span>Plumby, in fabrication parts at LOD 350</span></td></tr>
+        <tr><td class="tm">4 days</td><td class="wk">All Level 3 gravity piping<span>Plumby and its subagents, in fabrication parts at LOD 350</span></td></tr>
         <tr><td class="tm">2 days</td><td class="wk">All sleeving for Levels 4 and 5<span>Plumby, the gravity and sleeving agent</span></td></tr>
         <tr><td class="tm">849 hours</td><td class="wk">Modelling time saved on these three jobs<span>Against my own estimate of doing them by hand</span></td></tr>
       </tbody>
     </table>
+  </div>
+</section>
 
-    <div class="val">
-      <h3>Validator results, 13 November to 4 December 2026</h3>
-      <p>325 gravity pipe segments and 691 checks. Plumguard writes each check before Plumby builds, so no agent grades its own work.</p>
-      <div class="vbar" aria-hidden="true">
-        <span class="s1" style="flex:269" data-tip="Passed first time: 269 segments (83%)">269</span>
-        <span class="s2" style="flex:48" data-tip="Passed after rework: 48 segments (15%)">48</span>
-        <span class="s3" style="flex:8" data-tip="Still in work: 8 segments (2%)"></span>
+<section class="sheet engine" id="agents" aria-labelledby="agents-h">
+  <div class="wrap">
+    <div class="intro">
+      <h2 id="agents-h">Plumby builds. Plumguard checks. I sign off.</h2>
+      <p>Every gravity pipe run goes through the same loop. Subagents build in parallel, a separate validator grades each segment against a spec written before the build, and approved fixes feed a learning loop.</p>
+    </div>
+
+    <figure class="fc">
+      <svg class="fc-h" viewBox="0 0 1120 470" role="img" aria-labelledby="fc-cap">
+        <defs>
+          <marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+          <marker id="ahl" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto"><path d="M0 0L10 5L0 10z" fill="#50bfbc"/></marker>
+        </defs>
+        <g class="e">
+          <path d="M115 68V166" marker-end="url(#ah)"/>
+          <path d="M210 46H696" marker-end="url(#ah)"/>
+          <path d="M210 213H256" marker-end="url(#ah)"/>
+          <path d="M500 213H546" marker-end="url(#ah)"/>
+          <path d="M690 213H730" marker-end="url(#ah)"/>
+          <path d="M866 213H912" marker-end="url(#ah)"/>
+          <path d="M1013 246V286" marker-end="url(#ah)"/>
+          <path d="M800 261V346H380V306" marker-end="url(#ah)"/>
+        </g>
+        <g class="e dash"><path d="M800 84V161" marker-end="url(#ah)"/></g>
+        <g class="e learn">
+          <path d="M1013 346V427H864" marker-end="url(#ahl)"/>
+          <path d="M560 427H115V260" marker-end="url(#ahl)"/>
+        </g>
+        <text class="el" x="455" y="38" text-anchor="middle">same drawings, same rules</text>
+        <text class="el" x="809" y="128">spec</text>
+        <text class="el" x="889" y="204" text-anchor="middle">pass</text>
+        <text class="el" x="590" y="370" text-anchor="middle">fail: rework with the failed lines; after two fails, a stronger model</text>
+        <text class="el" x="337" y="419" text-anchor="middle">the next batch starts from proven fixes</text>
+
+        <rect class="n" x="20" y="24" width="190" height="44"/>
+        <text class="ns" x="115" y="51" text-anchor="middle" style="fill:#fff">Drawings and rule book</text>
+
+        <rect class="n agt" x="20" y="170" width="190" height="86"/>
+        <text class="nh" x="36" y="196">Plumby</text>
+        <text class="ns" x="36" y="218">lead agent: plans 3 to 6</text>
+        <text class="ns" x="36" y="236">segments, rates each one</text>
+
+        <rect class="n chk" x="700" y="24" width="200" height="60"/>
+        <text class="nh" x="716" y="49">Plumguard</text>
+        <text class="ns" x="716" y="69">writes the spec first</text>
+
+        <rect class="n agt" x="260" y="140" width="240" height="162"/>
+        <text class="nh" x="276" y="165">Subagents in parallel</text>
+        <text class="ns" x="276" y="184">10 to 20 at a time,</text>
+        <text class="ns" x="276" y="201">through RevitBridge</text>
+        <rect class="tier" x="276" y="212" width="208" height="24"/><text class="ts" x="288" y="228">Routine: Sonnet 5.5</text>
+        <rect class="tier" x="276" y="242" width="208" height="24"/><text class="ts" x="288" y="258">Standard: Opus 5.5 High</text>
+        <rect class="tier" x="276" y="272" width="208" height="24"/><text class="ts" x="288" y="288">Complex: Opus 5.5 Max</text>
+
+        <rect class="n" x="550" y="180" width="140" height="66"/>
+        <text class="nh" x="566" y="204">Trial run</text>
+        <text class="ns" x="566" y="222">test, undo, then</text>
+        <text class="ns" x="566" y="238">commit what passed</text>
+
+        <path class="n chk" d="M734 213L800 165L866 213L800 261Z"/>
+        <text class="nh" x="800" y="210" text-anchor="middle">Plumguard</text>
+        <text class="ns" x="800" y="228" text-anchor="middle">27 checks</text>
+
+        <rect class="n me" x="916" y="180" width="194" height="66"/>
+        <text class="nh" x="932" y="204">My sign-off</text>
+        <text class="ns" x="932" y="222">I review and mark up;</text>
+        <text class="ns" x="932" y="238">only I sync</text>
+
+        <rect class="n" x="916" y="290" width="194" height="56"/>
+        <text class="nh" x="932" y="313">Central model</text>
+        <text class="ns" x="932" y="332">then spooling, photoreal</text>
+
+        <rect class="n learn" x="560" y="396" width="300" height="62"/>
+        <text class="tag" x="576" y="414">In development</text>
+        <text class="nh" x="576" y="433">Case library + LightGBM, XGBoost</text>
+        <text class="ns" x="576" y="450">rank proven fixes from approved work</text>
+      </svg>
+
+      <svg class="fc-v" viewBox="0 0 360 724" role="img" aria-labelledby="fc-cap">
+        <defs>
+          <marker id="vh" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#fff"/></marker>
+          <marker id="vhl" viewBox="0 0 10 10" refX="9" refY="5" markerUnits="userSpaceOnUse" markerWidth="9" markerHeight="9" orient="auto"><path d="M0 0L10 5L0 10z" fill="#50bfbc"/></marker>
+        </defs>
+        <g class="e">
+          <path d="M180 48V60H120V74" marker-end="url(#vh)"/>
+          <path d="M180 60H292V74" marker-end="url(#vh)"/>
+          <path d="M120 138V164" marker-end="url(#vh)"/>
+          <path d="M180 298V316" marker-end="url(#vh)"/>
+          <path d="M180 378V398" marker-end="url(#vh)"/>
+          <path d="M180 480V500" marker-end="url(#vh)"/>
+          <path d="M180 552V570" marker-end="url(#vh)"/>
+          <path d="M110 440H14V232H18" marker-end="url(#vh)"/>
+        </g>
+        <g class="e dash"><path d="M292 138V150H345V440H252" marker-end="url(#vh)"/></g>
+        <g class="e learn">
+          <path d="M180 622V640" marker-end="url(#vhl)"/>
+          <path d="M40 678H6V107H18" marker-end="url(#vhl)"/>
+        </g>
+        <text class="el" x="300" y="161" text-anchor="middle">spec</text>
+        <text class="el" x="62" y="432" text-anchor="middle">fail</text>
+        <text class="el" x="22" y="462">rework; after two</text>
+        <text class="el" x="22" y="477">fails, a stronger</text>
+        <text class="el" x="22" y="492">model</text>
+        <text class="el" x="190" y="494">pass</text>
+
+        <rect class="n" x="80" y="8" width="200" height="40"/>
+        <text class="ns" x="180" y="33" text-anchor="middle" style="fill:#fff">Drawings and rule book</text>
+
+        <rect class="n agt" x="20" y="76" width="200" height="62"/>
+        <text class="nh" x="34" y="98">Plumby</text>
+        <text class="ns" x="34" y="116">plans 3 to 6 segments,</text>
+        <text class="ns" x="34" y="131">rates each one</text>
+
+        <rect class="n chk" x="236" y="76" width="112" height="62"/>
+        <text class="nh" x="246" y="98">Plumguard</text>
+        <text class="ns" x="246" y="116">writes the</text>
+        <text class="ns" x="246" y="131">spec first</text>
+
+        <rect class="n agt" x="20" y="166" width="310" height="132"/>
+        <text class="nh" x="34" y="188">Subagents in parallel</text>
+        <text class="ns" x="34" y="206">10 to 20 at a time, through RevitBridge</text>
+        <rect class="tier" x="34" y="216" width="282" height="22"/><text class="ts" x="46" y="231">Routine: Sonnet 5.5</text>
+        <rect class="tier" x="34" y="242" width="282" height="22"/><text class="ts" x="46" y="257">Standard: Opus 5.5 High</text>
+        <rect class="tier" x="34" y="268" width="282" height="22"/><text class="ts" x="46" y="283">Complex: Opus 5.5 Max</text>
+
+        <rect class="n" x="90" y="318" width="180" height="60"/>
+        <text class="nh" x="180" y="339" text-anchor="middle">Trial run</text>
+        <text class="ns" x="180" y="356" text-anchor="middle">test and undo, then</text>
+        <text class="ns" x="180" y="371" text-anchor="middle">commit what passed</text>
+
+        <path class="n chk" d="M110 440L180 400L250 440L180 480Z"/>
+        <text class="nh" x="180" y="437" text-anchor="middle">Plumguard</text>
+        <text class="ns" x="180" y="455" text-anchor="middle">27 checks</text>
+
+        <rect class="n me" x="90" y="502" width="180" height="50"/>
+        <text class="nh" x="180" y="523" text-anchor="middle">My sign-off</text>
+        <text class="ns" x="180" y="541" text-anchor="middle">only I sync the model</text>
+
+        <rect class="n" x="90" y="572" width="180" height="50"/>
+        <text class="nh" x="180" y="593" text-anchor="middle">Central model</text>
+        <text class="ns" x="180" y="611" text-anchor="middle">then spooling, photoreal</text>
+
+        <rect class="n learn" x="40" y="642" width="280" height="72"/>
+        <text class="tag" x="56" y="661">In development</text>
+        <text class="nh" x="56" y="680" style="font-size:14px">Case library + LightGBM, XGBoost</text>
+        <text class="ns" x="56" y="698">rank proven fixes for the next batch</text>
+      </svg>
+      <figcaption class="sr" id="fc-cap">How a gravity pipe run is built. Plumby plans a batch from the drawings and rule book while Plumguard writes the spec from the same sources. Subagents model each segment on Sonnet 5.5 or Opus 5.5, depending on difficulty. Plumguard's 27 checks pass or fail each segment, failures go back for rework, and approved work feeds a case library ranked by LightGBM and XGBoost, which is in development.</figcaption>
+    </figure>
+
+    <div class="proof">
+      <div class="val">
+        <h3>Plumguard's results, 13 November to 4 December 2026</h3>
+        <p>325 gravity pipe segments and 691 checks.</p>
+        <div class="vbar" aria-hidden="true">
+          <span class="s1" style="flex:269" data-tip="Passed first time: 269 segments (83%)">269</span>
+          <span class="s2" style="flex:48" data-tip="Passed after rework: 48 segments (15%)">48</span>
+          <span class="s3" style="flex:8" data-tip="Still in work: 8 segments (2%)"></span>
+        </div>
+        <ul class="vkey">
+          <li><i class="s1"></i>269 passed first time (83%)</li>
+          <li><i class="s2"></i>48 passed after rework (15%)</li>
+          <li><i class="s3"></i>8 still in work (2%)</li>
+        </ul>
       </div>
-      <ul class="vkey">
-        <li><i class="s1"></i>269 passed first time (83%)</li>
-        <li><i class="s2"></i>48 passed after rework (15%)</li>
-        <li><i class="s3"></i>8 still in work (2%)</li>
-      </ul>
+      <div class="rules">
+        <p><b>Sandbox first</b>New methods are proven on a copy of the model before they touch the live one.</p>
+        <p><b>Own models only</b>Each agent reaches only its own trade's models. The coordinators are read-only.</p>
+        <p><b>Every command logged</b>Each call is recorded with the agent's name, and one button in Revit pauses them all.</p>
+        <p><b>Nothing leaves the PC</b>Copies off the workstation need a code from my authenticator app.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="media-band" aria-label="Photoreal walkthrough and Power BI report">
+<section class="sec" id="stack" aria-labelledby="stack-h">
   <div class="wrap">
-    <div class="showcase" id="photoreal">
-      <figure class="vid">
-        <video id="walk" src="walkthrough.mp4" poster="walkthrough-poster.jpg" width="800" height="616" muted loop playsinline controls preload="metadata" aria-label="Photoreal walkthrough: a finished corridor, then the same corridor with the ceiling cut away, rising into the ceiling space past labelled ducts and pipes"></video>
-        <figcaption>Recorded in the walkthrough app, in a Level 1 corridor.</figcaption>
-      </figure>
-      <div class="intro">
-        <h2>Walk the ceiling space before it's built</h2>
-        <p>Navisworks shows coloured shapes. The photoreal walkthrough takes the same coordination model through Datasmith into Unreal Engine and adds insulation, labels and finishes, so site teams see what they will actually install.</p>
-        <p>It keeps the coordinator's tools: selection tree, sections, measuring, saved viewpoints and comments. Click a duct and it gives its size, gauge, material and product code.</p>
-      </div>
+    <div class="intro">
+      <h2 id="stack-h">What the workflow runs on</h2>
     </div>
-    <figure class="shot">
-      <a href="walkthrough-app.jpg"><img src="walkthrough-app.jpg" width="1618" height="910" loading="lazy" alt="The walkthrough app: selection tree on the left, two washrooms cut open in the middle, and a spiral duct's fabrication properties on the right"></a>
-      <figcaption>The app, with one spiral duct selected and its fabrication properties on the right.</figcaption>
-    </figure>
+    <div class="kit">
+      <section class="box team" aria-labelledby="k-team"><h3 id="k-team">The team: 11 agents</h3><ul class="crew" id="crew"></ul></section>
+      <section class="box" aria-labelledby="k-agents"><h3 id="k-agents">Agents</h3><ul class="chips"><li>Claude Code</li><li>Claude Opus 5.5</li><li>Claude Sonnet 5.5</li><li>Subagents</li><li>Skills</li><li>Hooks</li></ul></section>
+      <section class="box" aria-labelledby="k-mcp"><h3 id="k-mcp">In-house connectors (MCP)</h3><ul class="chips"><li>RevitBridge<span>34</span></li><li>NavisBridge<span>34</span></li><li>BluebeamBridge<span>35</span></li></ul></section>
+      <section class="box" aria-labelledby="k-ml"><h3 id="k-ml">Learning</h3><ul class="chips"><li>Python</li><li>LightGBM</li><li>XGBoost</li><li>SQLite case library</li></ul></section>
+      <section class="box" aria-labelledby="k-cad"><h3 id="k-cad">Design software</h3><ul class="chips"><li>Revit 2024 and 2027</li><li>Navisworks Manage</li><li>Bluebeam Revu</li><li>Fabrication parts</li><li>C# and the Revit API</li></ul></section>
+      <section class="box" aria-labelledby="k-viz"><h3 id="k-viz">Data and visuals</h3><ul class="chips"><li>Power BI</li><li>COBie</li><li>Unreal Engine</li><li>Datasmith</li><li>Pixel Streaming</li></ul></section>
+      <section class="box" aria-labelledby="k-ops"><h3 id="k-ops">Ops and voice</h3><ul class="chips"><li>Docker</li><li>Grafana</li><li>TOTP approval gate</li><li>Pipecat</li><li>Whisper</li><li>Kokoro</li></ul></section>
+    </div>
+  </div>
+</section>
 
-    <div class="bi" id="powerbi">
-      <div class="intro">
+<section class="media-band" id="photoreal" aria-label="Photoreal walkthrough and Power BI report">
+  <div class="wrap duo">
+    <figure class="ex">
+      <video id="walk" src="walkthrough.mp4" poster="walkthrough-poster.jpg" width="800" height="616" muted loop playsinline controls preload="metadata" aria-label="Photoreal walkthrough: a finished corridor, then the same corridor with the ceiling cut away, rising into the ceiling space past labelled ducts and pipes"></video>
+      <figcaption>
+        <h2>Walk the ceiling space before it's built</h2>
+        <p>The coordination model goes through Datasmith into Unreal Engine, with insulation, labels and finishes, and keeps Navisworks-style tools. Recorded in a Level 1 corridor.</p>
+      </figcaption>
+    </figure>
+    <figure class="ex" id="powerbi">
+      <a href="power-bi-summary.jpg"><img src="power-bi-summary.jpg" width="1920" height="1080" loading="lazy" alt="Power BI summary page: totals for sleeves, hangers, equipment and each trade, sheet metal area, pipe by material and size, and the bill of materials by trade and by floor"></a>
+      <figcaption>
         <h2>Quantities straight from the models</h2>
-        <p>A 10-page Power BI report reads the bill of materials from the Revit models: sleeves, hangers and equipment, plus pipe and duct by trade, material, size and floor.</p>
-      </div>
-      <figure class="shot">
-        <a href="power-bi-summary.jpg"><img src="power-bi-summary.jpg" width="1920" height="1080" loading="lazy" alt="Power BI summary page: totals for sleeves, hangers, equipment and each trade, sheet metal area, pipe by material and size, and the bill of materials by trade and by floor"></a>
-        <figcaption>The summary page. Figures are sample data.</figcaption>
-      </figure>
-    </div>
+        <p>A 10-page Power BI bill of materials read from the Revit models, by trade, material, size and floor. Figures shown are sample data.</p>
+      </figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="sec" id="tools" aria-labelledby="tools-h">
   <div class="wrap">
     <div class="intro">
-      <h2 id="tools-h">The tools</h2>
-      <p>Most of these run on my workstation and my team's, so the code stays private. Each entry says what the tool does, what it's built with and where it stands.</p>
+      <h2 id="tools-h">Everything I've built</h2>
+      <p><span data-n="tools">19</span> tools. Most run on my team's workstations, so the code stays private. Open a row for details.</p>
     </div>
     <div class="legend">
       <p class="lt" id="lg-t">Filter by group</p>
@@ -393,43 +576,8 @@ footer a{text-underline-offset:3px}
       <p class="skey" id="skey"></p>
     </div>
     <p class="showing" id="showing" aria-live="polite">Showing all 19 tools.</p>
-    <div class="cards" id="cards"></div>
+    <div class="rows" id="rows"></div>
     <noscript><p>Turn on JavaScript to see the tool list.</p></noscript>
-  </div>
-</section>
-
-<section id="agents" aria-labelledby="agents-h">
-  <div class="wrap">
-    <div class="intro">
-      <h2 id="agents-h">The agent team</h2>
-      <p>Eleven Claude agents, one job each. Ten are working and one is in design. They hand work to each other, and nothing reaches the central model until I've reviewed it.</p>
-    </div>
-    <div class="crew" id="crew"></div>
-  </div>
-
-  <div class="band" id="workflow">
-    <div class="wrap">
-      <div class="intro">
-        <h3 style="font-size:clamp(24px,2.6vw,32px);font-stretch:78%">How a pipe run reaches the central model</h3>
-        <p>Steps 7 and 8 are mine.</p>
-      </div>
-      <ol class="flow">
-        <li><h4>Plan</h4><p>The lead agent picks three to six segments and rates each one routine, standard or complex.</p></li>
-        <li><h4>Spec first</h4><p>Plumguard writes what a correct result must satisfy, before anything is built.</p></li>
-        <li><h4>Build</h4><p>A worker models one segment. Routine work goes to a lighter model, hard work to a stronger one.</p></li>
-        <li><h4>Trial run</h4><p>The edit is tested and undone. Only the exact recipe that passed can be committed.</p></li>
-        <li><h4>Check</h4><p>A script tests size, slope, material and connections, and gives the verdict.</p></li>
-        <li><h4>Rework</h4><p>A failure goes back with the failed lines. After two, the job moves to a stronger model.</p></li>
-        <li class="me"><h4>My sign-off</h4><p>I review and mark up. Anything the drawings don't settle comes to me, and my answer becomes a rule.</p></li>
-        <li class="me"><h4>Sync</h4><p>Only I sync to the central model. Approved pipe then goes to spooling and the walkthrough.</p></li>
-      </ol>
-      <div class="rules">
-        <p><b>Sandbox first</b>New methods are proven on a copy of the model before they touch the live one.</p>
-        <p><b>Own models only</b>Each agent reaches only its own trade's models. The coordinators are read-only.</p>
-        <p><b>Every command logged</b>Each call is recorded with the agent's name, and one button in Revit pauses them all.</p>
-        <p><b>Measured</b>A dashboard tracks failures, time and token use, so fixes go to the biggest bottleneck.</p>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -460,8 +608,8 @@ footer a{text-underline-offset:3px}
 (() => {
   /* ---------- Edit here ---------- */
   const PROFILE = {
-    email: "kaykhosro.izadian" + "@" + "gmail.com", // shown under Get in touch
-    linkedin: "https://www.linkedin.com/in/kay-izadian-21698146",  // your LinkedIn link
+    email: "kaykhosro.izadian" + "@" + "gmail.com",
+    linkedin: "https://www.linkedin.com/in/kay-izadian-21698146",
     github: ""     // leave empty on GitHub Pages: it is read from the site address
   };
 
@@ -483,128 +631,126 @@ footer a{text-underline-offset:3px}
   // cat: group key above; status: live | pilot | building | research
   const TOOLS = [
     { name: "RevitBridge", cat: "con", status: "live", stack: ["C#", "Revit API", "MCP"],
-      desc: "My own MCP connector for Revit. Claude agents use it to model pipe, duct and fabrication parts in several open Revit sessions at once.",
+      desc: "MCP connector that lets agents model pipe, duct and fabrication parts in Revit",
       points: ["34 commands, from model queries to fabrication straights, fittings and service changes",
-               "Commands queue one at a time, so overnight runs don't crash Revit",
+               "Routes each agent to its own open Revit session and queues commands one at a time, so overnight runs don't crash Revit",
                "Logs every call with the agent's name and never auto-dismisses a delete warning"],
       fact: "260 of 260 automated checks passed" },
     { name: "NavisBridge", cat: "con", status: "live", stack: ["C#", "Navisworks API", "MCP"],
-      desc: "MCP connector for Navisworks Manage. Agents run and group clash tests, save viewpoints and read element properties.",
+      desc: "MCP connector for clash tests, viewpoints and element properties in Navisworks",
       points: ["34 commands for clash tests, search and selection sets, viewpoints and appearance",
                "No delete or save commands, by design",
                "Built in-house to replace a third-party connector"],
       fact: "83 of 84 automated checks passed" },
     { name: "BluebeamBridge", cat: "con", status: "live", stack: ["C#", "Bluebeam Revu", "MCP"],
-      desc: "MCP connector for Bluebeam Revu. Agents read and add markups, total takeoffs and compare drawing revisions.",
+      desc: "MCP connector for markups, takeoffs and revision compares in Bluebeam Revu",
       points: ["35 commands for markups, stamps, bookmarks, page labels and drawing-set edits",
                "Compares two revisions of a sheet and clouds what changed",
                "Finds text across a set and marks every hit in one step"],
       fact: "27 of 27 automated checks passed" },
 
     { name: "MEP coordination team", cat: "agt", status: "live", stack: ["Claude Code", "Claude Opus 5.5", "Claude Sonnet 5.5"],
-      desc: "Eleven Claude agents that model, check, spool and visualize MEP work, each on its own trade model.",
+      desc: "Eleven Claude agents that model, check, spool and visualize MEP work",
       points: ["A lead agent runs the clash check and decides which trade moves",
                "Each repeated task is its own project, with its own rules and skills",
                "Agents work on sandbox copies; only I sync to the central model"],
-      link: ["#agents", "Meet the team"] },
+      link: ["#agents", "See how it works"] },
     { name: "Gravity modelling", cat: "agt", status: "live", stack: ["Claude Code", "Claude skills", "RevitBridge", "Fabrication parts"],
-      desc: "Plumby models sanitary and storm piping at slope in fabrication parts, from first layout to fixing review mark-ups.",
-      points: ["10 to 20 workers in parallel, each matched to how hard its segment is",
-               "Routine segments go to Sonnet 5.5, harder ones to Opus 5.5; two failures move a job up",
+      desc: "Plumby and its subagents model sanitary and storm piping at slope, at LOD 350",
+      points: ["10 to 20 subagents in parallel, each matched to how hard its segment is",
                "Plumguard writes the checks before Plumby builds, so no agent grades its own work"],
-      fact: "All of Level 3 in 4 days, at LOD 350" },
+      fact: "All of Level 3 in 4 days" },
     { name: "Spooling", cat: "agt", status: "live", stack: ["Claude Code", "RevitBridge", "Fabrication parts"],
-      desc: "Spooly breaks approved pipe into spools, then draws the spool maps and shop sheets.",
+      desc: "Spooly breaks approved pipe into spools and draws the maps and shop sheets",
       points: ["Places couplings or welds by the shop's rules, with welds only above sensitive rooms",
                "Keeps set clearances between joints and hangers",
                "Splits pipe the way a modeller would, so no connection is lost"],
       fact: "170 spool sheets in 3 hours" },
     { name: "Sleeving and drawing QA/QC", cat: "agt", status: "live", stack: ["Claude skills", "RevitBridge", "Excel"],
-      desc: "Plumby places floor and wall sleeves from the model. QCY checks every drawing against a 27-item checklist before it's issued.",
+      desc: "Sleeves placed from the model, then a 27-item check before every drawing issue",
       points: ["QCY sends back an Excel list of every miss",
                "Sleeves and hangers are checked against pour zones and the piping matrix"],
       fact: "All sleeving for two floors in 2 days" },
     { name: "Duct sizing", cat: "agt", status: "live", stack: ["Claude skills", "ASHRAE", "RevitBridge"],
-      desc: "Ducty sizes, checks and reroutes ductwork to each project's own velocity and friction limits.",
+      desc: "Ducty sizes and reroutes duct to each project's velocity and friction limits",
       points: ["McQuay DuctSizer friction math and the ASHRAE duct design method",
                "Limits come from the project specification, not one fixed rule"] },
     { name: "Clash-resolution learning", cat: "agt", status: "research", stack: ["Python", "LightGBM", "XGBoost", "SQLite"],
-      desc: "Teaching the agents how clashes were actually fixed on past projects, so they start from proven fixes.",
+      desc: "LightGBM and XGBoost learn how past clashes were actually fixed",
       points: ["A library of fixed clashes from weekly models, matched by location instead of element IDs",
                "Each fix gets a 0 to 10 quality score, with before and after views",
-               "LightGBM and XGBoost to rank fixes, and a case library so agents reuse what worked"] },
+               "A case library lets agents start from proven fixes"],
+      link: ["#agents", "See the learning loop"] },
 
     { name: "Claude chat panes", cat: "app", status: "live", stack: ["C#", "WPF", "Claude Code"],
-      desc: "Claude docked inside Revit and Navisworks, and beside Bluebeam Revu. Pick an agent and a project, then type, talk or press a workflow button.",
+      desc: "Claude docked in Revit, Navisworks and Bluebeam, with agents and workflow buttons",
       points: ["Tabs for chat, workflows, projects, agents and settings",
                "Three permission modes, from read-only to editing the model; delete tools are always blocked",
                "Can lock every agent to the model open in the active window"] },
     { name: "ClaudeVoice", cat: "app", status: "pilot", stack: ["Python", "Pipecat", "Whisper", "Kokoro"],
-      desc: "Talk to the agents instead of typing. A local voice service gives the chat panes hands-free conversation and reads replies aloud.",
+      desc: "Talk to the agents hands-free, with speech running locally on the PC",
       points: ["Speech recognition and the voice run on the PC, not a cloud service",
                "Cut in while the agent is talking, like a phone call",
                "Change voice, speed, mic or speaker live, without a restart"] },
     { name: "RevitAnnotate", cat: "app", status: "building", stack: ["C#", "Revit API"],
-      desc: "Tags and dimensions MEP drawings and keeps them clean: horizontal tags, no overlaps, no crossing leaders.",
+      desc: "Tags and dimensions MEP drawings with no overlaps or crossing leaders",
       points: ["Fabrication parts, sleeves and hangers, dimensioned to the main grids",
                "Equipment and room-data tags, plus sheet cleanup",
                "Built for Revit 2024 and 2027"] },
     { name: "Family generator", cat: "app", status: "live", stack: ["C#", "Revit API", "JSON", "Claude skills"],
-      desc: "Turns a description, photo or manufacturer cut sheet into a Revit family.",
+      desc: "Turns a cut sheet, photo or description into a Revit family",
       parts: [["Generator skill", "Writes the family as a JSON definition."],
               ["JSON Viewer", "Previews it in 3D inside Revit. Change a dimension and the model follows."],
               ["Parametric builder", "Builds a parametric family from the same file."]] },
     { name: "Clash toolkit", cat: "app", status: "live", stack: ["C#", "Revit API", "Navisworks API"],
-      desc: "Three tools that shorten clash coordination in Revit and Navisworks.",
+      desc: "Clash Coordinator, Clash Grouper and Clash History for Revit and Navisworks",
       parts: [["Clash Coordinator", "Finds clashes between the linked trade models in Revit and suggests who moves."],
               ["Clash Grouper", "Groups Navisworks clash results so each problem is assigned once."],
               ["Clash History", "Compares two weekly models and records how each clash was fixed."]] },
 
     { name: "Photoreal walkthrough", cat: "dat", status: "pilot", stack: ["Unreal Engine", "Datasmith", "Pixel Streaming"],
-      desc: "A photoreal version of the coordination model that site teams can walk through and query in a browser.",
+      desc: "Unreal Engine walkthrough of the coordination model that runs in a browser",
       points: ["Navisworks to Datasmith to Unreal Engine, streamed with Pixel Streaming",
                "Keeps the coordinator's tools: selection tree, sections, measuring and saved viewpoints",
                "Click a duct for its size, gauge, material and product code"],
       link: ["#photoreal", "Watch the walkthrough"] },
     { name: "Model data and Power BI BOM", cat: "dat", status: "live", stack: ["Power BI", "COBie", "RevitBridge"],
-      desc: "Fills the models with the data owners and estimators need, then reads it into a Power BI bill of materials.",
+      desc: "Model data assigned weekly from rulebooks, read into a 10-page Power BI report",
       points: ["Floor, pour zone, AHU zone, department and room data, assigned weekly from written rulebooks",
                "COBie room data goes only on the categories that need it",
                "A 10-page Power BI report built straight from the models, floor by floor"],
       link: ["#powerbi", "See the report"] },
     { name: "Site-instruction pipeline", cat: "dat", status: "live", stack: ["Procore", "Claude", "Excel", "Microsoft Teams"],
-      desc: "New site instructions reach the right designer without anyone sorting them.",
+      desc: "New site instructions sorted, summarized and sent to the right designer",
       points: ["Pulls each new package from Procore and files drawings to each designer and foreman by rule",
                "Claude writes what changed on each sheet, and each person gets an Excel review",
                "Posts to Teams, and alerts me if any step fails"],
       fact: "Keeps one library of 4,888 current sheets for people and agents" },
 
     { name: "Approval Gate", cat: "ops", status: "live", stack: ["Windows service", "TOTP", "Claude Code hooks"],
-      desc: "Agents can work overnight, but nothing is copied off the workstation without a code from my authenticator app.",
+      desc: "Nothing leaves the workstation without a code from my authenticator app",
       points: ["Covers zips, USB, network shares and cloud uploads; routine PDF and IFC exports keep running",
                "A Windows service checks the one-time code and a Claude Code hook enforces it"] },
     { name: "Agent dashboard", cat: "ops", status: "live", stack: ["Docker", "Grafana"],
-      desc: "Shows where the agents stall or fail and what each run costs, so fixes go to the biggest bottleneck.",
+      desc: "Grafana view of where agents stall or fail, and what each run costs",
       points: ["Fail rate, total cost, and input, thinking and output tokens",
                "Before-and-after comparisons for every harness change"] }
   ];
 
-  // name, role, what it does, line code, colour, group, in design
+  // name, role, colour, in design
   const AGENTS = [
-    ["Lida", "Lead BIM coordinator", "Runs the clash check across the trade models and decides which trade moves.", "BIM", "#1d3f78", "co"],
-    ["Cory", "VDC coordinator", "Navisworks tests, viewpoints, the weekly drawing sync and site-instruction intake.", "VDC", "#4a73b5", "co"],
-    ["Plumby", "Gravity and sleeves", "Sanitary and storm at slope, floor sleeves and fixture rough-ins.", "SAN/ST", "#8b5a2b", "tr"],
-    ["Dom", "Domestic water", "Runs from risers to fixtures, with offsets at clashes.", "DW", "#1c8fb0", "tr"],
-    ["Hydro", "Hydronic", "Heating and chilled water mains and runouts.", "HW/CHW", "#cc5a2a", "tr"],
-    ["Ducty", "Ductwork", "Lays out and sizes duct to the project's velocity and friction limits.", "DUCT", "#b38a12", "tr"],
-    ["Neon", "Medical gas", "Outlets and zone valve boxes. In design.", "MG", "#b0428c", "tr", true],
-    ["Plumguard", "Validator", "Writes the spec before Plumby builds, then tests the result against it.", "EVAL", "#c23048", "ck"],
-    ["QCY", "QA/QC", "Runs the team's checklists on finished drawings and sends back every miss.", "QA/QC", "#7c3f73", "ck"],
-    ["Spooly", "Spooling", "Breaks approved pipe into spools, then makes the maps and shop sheets.", "FAB", "#5f6e85", "dn"],
-    ["Unreal", "Photoreal", "Turns an area of the model into the photoreal walkthrough.", "VIZ", "#7a52c4", "dn"]
+    ["Lida", "Lead coordinator", "#1d3f78"],
+    ["Cory", "VDC coordinator", "#4a73b5"],
+    ["Plumby", "Gravity and sleeves", "#8b5a2b"],
+    ["Plumguard", "Validator", "#c23048"],
+    ["Dom", "Domestic water", "#1c8fb0"],
+    ["Hydro", "Hydronic", "#cc5a2a"],
+    ["Ducty", "Ductwork", "#b38a12"],
+    ["Neon", "Medical gas, in design", "#b0428c", true],
+    ["QCY", "QA/QC", "#7c3f73"],
+    ["Spooly", "Spooling", "#5f6e85"],
+    ["Unreal", "Photoreal", "#7a52c4"]
   ];
-  const CREW_GROUPS = [["co", "Coordination"], ["tr", "Modelling by trade"], ["ck", "Checking"], ["dn", "After approval"]];
-  const wide = ["tr", "dn"]; // groups that get two columns on wide screens
   /* ---------- End of edits ---------- */
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -624,28 +770,23 @@ footer a{text-underline-offset:3px}
     return `<svg viewBox="0 0 34 10" aria-hidden="true">${k.map((c, i) => `<line x1="${i * w}" y1="5" x2="${(i + 1) * w}" y2="5" style="stroke:var(--${c})" stroke-width="3"/>`).join("")}</svg>`;
   };
 
-  // counts
   $$('[data-n="tools"]').forEach((e) => (e.textContent = TOOLS.length));
 
-  // cards: details start closed on phones and always show on wider screens
-  const small = matchMedia("(max-width: 699px)");
-  const cardHTML = (t) => `
-    <article class="card" data-cat="${t.cat}">
-      <div class="top"><span class="cat">${line(t.cat)}${GROUPS[t.cat]}</span><span class="status">${GLYPH[t.status]}${STATUS[t.status][0]}</span></div>
-      <h3>${esc(t.name)}</h3>
-      <p class="stack">${t.stack.map(esc).join(", ")}</p>
-      <p class="desc">${esc(t.desc)}</p>
-      ${t.parts || t.points ? `<details class="dt"${small.matches ? "" : " open"}><summary><span class="o">Show details</span><span class="c">Hide details</span></summary>
+  // tool rows
+  const rowHTML = (t) => `
+    <details class="row" data-cat="${t.cat}">
+      <summary><span class="ln">${line(t.cat)}</span><span class="nm">${esc(t.name)}</span><span class="ds">${esc(t.desc)}</span><span class="st">${GLYPH[t.status]}${STATUS[t.status][0]}</span><span class="ch" aria-hidden="true"></span></summary>
+      <div class="body">
+        <p class="stack">${t.stack.map(esc).join(", ")}</p>
         ${t.parts ? `<dl class="parts">${t.parts.map(([n, d]) => `<div><dt>${esc(n)}</dt><dd>${esc(d)}</dd></div>`).join("")}</dl>` : ""}
         ${t.points ? `<ul class="points">${t.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}
-      </details>` : ""}
-      ${t.fact ? `<p class="fact">${esc(t.fact)}</p>` : ""}
-      ${t.link ? `<a class="more" href="${esc(t.link[0])}">${esc(t.link[1])}</a>` : ""}
-      ${t.repo ? `<a class="more" href="${esc(t.repo)}">View the code</a>` : ""}
-    </article>`;
-  $("#cards").innerHTML = TOOLS.map(cardHTML).join("");
-  const cards = $$("#cards .card");
-  small.addEventListener("change", () => { if (!small.matches) $$("#cards details").forEach((d) => (d.open = true)); });
+        ${t.fact ? `<p class="fact">${esc(t.fact)}</p>` : ""}
+        ${t.link ? `<a class="more" href="${esc(t.link[0])}">${esc(t.link[1])}</a>` : ""}
+        ${t.repo ? `<a class="more" href="${esc(t.repo)}">View the code</a>` : ""}
+      </div>
+    </details>`;
+  $("#rows").innerHTML = TOOLS.map(rowHTML).join("");
+  const rows = $$("#rows .row");
 
   // legend + filter
   const count = (c) => TOOLS.filter((t) => t.cat === c).length;
@@ -658,26 +799,21 @@ footer a{text-underline-offset:3px}
     const cur = GROUPS[cat] ? cat : "all";
     $$("#legend .lg").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cat === cur)));
     let n = 0;
-    cards.forEach((c) => { const on = cur === "all" || c.dataset.cat === cur; c.hidden = !on; if (on) n++; });
+    rows.forEach((r) => { const on = cur === "all" || r.dataset.cat === cur; r.hidden = !on; if (on) n++; });
     showing.textContent = cur === "all" ? `Showing all ${n} tools.` : `Showing ${n} of ${TOOLS.length} tools: ${GROUPS[cur]}.`;
   };
   $("#legend").addEventListener("click", (e) => { const b = e.target.closest(".lg"); if (b) setFilter(b.dataset.cat); });
   $$(".rz a[data-cat]").forEach((a) => a.addEventListener("click", () => setFilter(a.dataset.cat)));
   setFilter("all");
 
-  // agent dots in the riser diagram (light tints so they read on navy)
+  // agent dots in the hero diagram (light tints so they read on navy)
   const tint = (hex, k) => "#" + [1, 3, 5].map((i) => Math.round(parseInt(hex.slice(i, i + 2), 16) * (1 - k) + 255 * k).toString(16).padStart(2, "0")).join("");
-  $("#dots").innerHTML = AGENTS.map(([n, , , , col, , dz], i) =>
+  $("#dots").innerHTML = AGENTS.map(([n, , col, dz], i) =>
     `<circle cx="${44 + i * 27.2}" cy="224" r="7.5" fill="${dz ? "none" : tint(col, .35)}" stroke="#fff" stroke-width="1.5"${dz ? ' stroke-dasharray="3 2.4"' : ""}><title>${esc(n)}</title></circle>`).join("");
 
-  // agent legend
-  const svc = (code, col, dz) => {
-    const w = code.length * 6.4 + 12;
-    return `<svg viewBox="0 0 86 20" aria-hidden="true"><line x1="0" y1="10" x2="86" y2="10" style="stroke:${col}" stroke-width="3"${dz ? ' stroke-dasharray="8 5"' : ""}/><rect x="${43 - w / 2}" y="2" width="${w}" height="16" style="fill:var(--page)"/><text x="43" y="14" text-anchor="middle">${esc(code)}</text></svg>`;
-  };
-  $("#crew").innerHTML = CREW_GROUPS.map(([g, title]) => `
-    <section class="grp${wide.includes(g) ? " wide" : ""}"><h3>${title}</h3><ul>${AGENTS.filter((a) => a[5] === g).map(([n, role, txt, code, col, , dz]) => `
-      <li class="ag">${svc(code, col, dz)}<div><b>${esc(n)}</b><span class="role">${esc(role)}</span><p>${esc(txt)}</p></div></li>`).join("")}</ul></section>`).join("");
+  // the team list
+  $("#crew").innerHTML = AGENTS.map(([n, role, col, dz]) =>
+    `<li><svg viewBox="0 0 30 8" aria-hidden="true"><line x1="0" y1="4" x2="30" y2="4" style="stroke:${col}" stroke-width="3"${dz ? ' stroke-dasharray="6 4"' : ""}/></svg><div><b>${esc(n)}</b><span>${esc(role)}</span></div></li>`).join("");
 
   // validator bar tooltips
   const tip = $("#tip");
